@@ -48,7 +48,7 @@ function renderBlogs(page, blogs = []) {
                         <div class="blog-thumb rounded-[20px] overflow-hidden">
                             <img
                                 src=${blog.thumbImg}
-                                alt='blog-img'
+                                alt="${blog.title}"
                                 class='w-full duration-500'
                             />
                         </div>
@@ -75,7 +75,7 @@ function renderBlogs(page, blogs = []) {
                         <div class="blog-thumb md:w-1/2 w-full rounded-[20px] overflow-hidden flex-shrink-0">
                             <img
                                 src=${blog.thumbImg}
-                                alt='blog-img'
+                                alt="${blog.title}"
                                 class='w-full duration-500 flex-shrink-0'
                             />
                         </div>
@@ -101,7 +101,7 @@ function renderBlogs(page, blogs = []) {
                         <div class="blog-thumb rounded-[20px] overflow-hidden">
                             <img
                                 src=${blog.thumbImg}
-                                alt='blog-img'
+                                alt="${blog.title}"
                                 class='w-full duration-500'
                             />
                         </div>
@@ -126,7 +126,7 @@ function renderBlogs(page, blogs = []) {
             // redirect to detail
             blog.addEventListener('click', () => {
                 const blogId = blog.getAttribute('data-item')
-                window.location.href = `blog-detail1.html?id=${blogId}`;
+                window.location.href = `blog-detail2.html?id=${blogId}`;
             })
         })
     });
@@ -210,6 +210,8 @@ if (blogDetail) {
             blogDetail.querySelector('.blog-img').setAttribute('src', blogMain.coverImg)
             blogDetail.querySelector('.blog-tag').innerHTML = blogMain.tag
             blogDetail.querySelector('.blog-title').innerHTML = blogMain.title
+            document.title = blogMain.title + ' | ZIZI ABUSALLA'
+            blogDetail.querySelector('.blog-img').setAttribute('alt', blogMain.title)
             blogDetail.querySelectorAll('.avatar img').forEach(img => {
                 img.setAttribute('src', blogMain.avatar)
             })
@@ -224,7 +226,7 @@ if (blogDetail) {
             blogMain.subImg.map(item => {
                 const imgItem = document.createElement('div')
                 imgItem.innerHTML = `
-                    <img src=${item} alt='img' class='w-full rounded-3xl' />
+                    <img src=${item} alt='' class='w-full rounded-3xl' />
                 `
                 listImg.appendChild(imgItem)
             })
@@ -236,27 +238,26 @@ if (blogDetail) {
             if (blogId === '1') {
                 prevTitle.querySelector('.prev').innerHTML = data[data.length - 1].title
                 prevTitle.addEventListener('click', () => {
-                    window.location.href = `blog-detail1.html?id=${data[data.length - 1].id}`;
+                    window.location.href = `blog-detail2.html?id=${data[data.length - 1].id}`;
                 })
             } else {
                 prevTitle.querySelector('.prev').innerHTML = data[Number(blogId) - 2].title
                 prevTitle.addEventListener('click', () => {
-                    window.location.href = `blog-detail1.html?id=${data[Number(blogId) - 2].id}`;
+                    window.location.href = `blog-detail2.html?id=${data[Number(blogId) - 2].id}`;
                 })
             }
     
             if (Number(blogId) === data.length) {
                 nextTitle.querySelector('.next').innerHTML = data[0].title
                 nextTitle.addEventListener('click', () => {
-                    window.location.href = `blog-detail1.html?id=1`;
+                    window.location.href = `blog-detail2.html?id=1`;
                 })
             } else {
                 nextTitle.querySelector('.next').innerHTML = data[Number(blogId)].title
                 nextTitle.addEventListener('click', () => {
-                    window.location.href = `blog-detail1.html?id=${data[Number(blogId)].id}`;
+                    window.location.href = `blog-detail2.html?id=${data[Number(blogId)].id}`;
                 })
             }
         })
         .catch(error => console.error('Error fetching blogs:', error));
 }
-Explain

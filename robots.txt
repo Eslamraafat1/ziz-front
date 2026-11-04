@@ -1,0 +1,11 @@
+# robots.txt for the ZIZI ABUSALLA storefront (served at https://ziziabusalla.com in production)
+User-agent: *
+Disallow: /cart
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /my-account.html
+Disallow: /login
+Disallow: /register
+Disallow: /wishlist
+
+Sitemap: https://ziziabusalla.com/sitemap.xml

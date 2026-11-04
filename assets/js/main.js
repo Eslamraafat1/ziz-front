@@ -15,15 +15,12 @@
 /**** handleItemModalCart ****/
 /**** sub-menu-department ****/
 /**** Open note, shipping, coupon popup ****/
-/**** Banner top ****/
 /**** Slider ****/
-/**** Slider Toys kid ****/
 /**** Change active menu tab ****/
 /**** Countdown time ****/
 /**** Collection, Trending ****/
 /**** list-product ****/
 /**** list-three-product ****/
-/**** Lookbook Underwear ****/
 /**** list-feature-product Underwear ****/
 /**** Modal Compare ****/
 /**** handleItemModalCompare ****/
@@ -36,13 +33,11 @@
 /**** Change product img when active color in list color ****/
 /**** filter product img in home6, product detail ****/
 /**** Fetch products from JSON file (assuming products.json) ****/
-/**** fetch product in marketplace ****/
 /**** Featured product underwear ****/
 /**** redirect to blog detail ****/
 /**** list-testimonial ****/
 /**** list-instagram ****/
 /**** list-brand ****/
-/**** Before After Cosmetic1 ****/
 /**** Change active category ****/
 /**** Modal Video ****/
 /**** Scroll to top ****/
@@ -69,7 +64,7 @@ if (chooseType) {
 
       let dataItem = item.getAttribute('data-item')
       item.parentElement.parentElement.querySelector('.selected').innerHTML = dataItem
-      item.closest('choose-type').classList.remove('open')
+      item.closest(".choose-type").classList.remove('open')
     })
   })
 }
@@ -392,15 +387,15 @@ const handleItemModalWishlist = () => {
       prdItem.innerHTML = `
                 <div class="infor flex items-center gap-5">
                     <div class="bg-img">
-                        <img src=${item.thumbImage[0]} alt='product'
+                        <img src=${item.thumbImage[0]} alt="${item.name}"
                             class='w-[100px] aspect-square flex-shrink-0 rounded-lg' />
                     </div>
                     <div class=''>
                         <div class="name text-button">${item.name}</div>
                         <div class="flex items-center gap-2 mt-2">
-                            <div class="product-price text-title">$${item.price}.00</div>
+                            <div class="product-price text-title">${formatPrice(item.price)}</div>
                             <div class="product-origin-price text-title text-secondary2">
-                                <del>$${item.originPrice}.00</del>
+                                <del>${formatPrice(item.originPrice)}</del>
                             </div>
                         </div>
                     </div>
@@ -535,7 +530,7 @@ const handleItemModalCart = () => {
       prdItem.innerHTML = `
                 <div class="infor flex items-center gap-3 w-full">
                     <div class="bg-img w-[100px] aspect-square flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src=${item.thumbImage[0]} alt='product'
+                        <img src=${item.thumbImage[0]} alt="${item.name}"
                             class='w-full h-full' />
                     </div>
                     <div class='w-full'>
@@ -550,7 +545,7 @@ const handleItemModalCart = () => {
                             <div class="flex items-center text-secondary2 capitalize">
                                 ${item.sizes[0]}/${item.variation[0].color}
                             </div>
-                            <div class="product-price text-title">$${item.price}.00</div>
+                            <div class="product-price text-title">${formatPrice(item.price)}</div>
                         </div>
                     </div>
                 </div>
@@ -562,7 +557,7 @@ const handleItemModalCart = () => {
     // Set money to freeship in cart
     modalCart.querySelector('.more-price').innerHTML = moneyForFreeship - totalCart
     modalCart.querySelector('.tow-bar-block .progress-line').style.width = (totalCart / moneyForFreeship * 100) + '%'
-    modalCart.querySelector('.total-cart').innerHTML = '$' + totalCart + '.00'
+    modalCart.querySelector('.total-cart').innerHTML = formatPrice(totalCart)
     if (moneyForFreeship - totalCart <= 0) {
       modalCart.querySelector('.more-price').innerHTML = 0
       modalCart.querySelector('.tow-bar-block .progress-line').style.width = '100%'
@@ -582,7 +577,7 @@ const handleItemModalCart = () => {
       if (cartStore.length === 0) {
         modalCart.querySelector('.more-price').innerHTML = 0
         modalCart.querySelector('.tow-bar-block .progress-line').style.width = '0'
-        modalCart.querySelector('.total-cart').innerHTML = '$0.00'
+        modalCart.querySelector('.total-cart').innerHTML = formatPrice(0)
       }
     });
   });
@@ -691,21 +686,6 @@ if (menuCategoryBtn) {
   });
 }
 
-// Banner top
-var swiperBannerTop = new Swiper(".swiper-banner-top", {
-  spaceBetween: 0,
-  slidesPerView: 1,
-  navigation: {
-    prevEl: ".swiper-button-custom-prev",
-    nextEl: ".swiper-button-custom-next",
-  },
-  loop: true,
-  autoplay: {
-    delay: 5000,
-    disableOnInteraction: false,
-  },
-});
-
 // Slider
 var swiperSlider = new Swiper(".swiper-slider", {
   spaceBetween: 0,
@@ -720,23 +700,6 @@ var swiperSlider = new Swiper(".swiper-slider", {
     disableOnInteraction: false,
   },
 });
-
-// Slider Toys kid
-if (document.querySelector(".slider-toys-kid")) {
-  $(".slider-toys-kid").slick({
-    dots: false,
-    arrows: false,
-    infinite: true,
-    speed: 300,
-    autoplay: false,
-    autoplaySpeed: 4000,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    touchThreshold: 100,
-    draggable: true,
-    useTransform: false,
-  });
-}
 
 // Change active menu tab
 const tabItems = document.querySelectorAll(".menu-tab .tab-item");
@@ -824,7 +787,7 @@ const setCountDown = setInterval(function () {
   }
 
   if (distance < 0) {
-    clearInterval(x);
+    clearInterval(setCountDown);
     if (dayTime) {
       dayTime.forEach((time) => {
         time.innerHTML = "00";
@@ -874,89 +837,6 @@ if (document.querySelector(".swiper-collection")) {
       1280: {
         slidesPerView: 4,
         spaceBetween: 20,
-      },
-    },
-  });
-}
-
-// Collection 6
-if (document.querySelector(".swiper-collection-scroll")) {
-  var swiperCollection = new Swiper(".swiper-collection-scroll", {
-    scrollbar: {
-      el: ".swiper-scrollbar",
-      hide: true,
-    },
-    loop: true,
-    slidesPerView: 2,
-    spaceBetween: 16,
-    breakpoints: {
-      640: {
-        slidesPerView: 3,
-        spaceBetween: 16,
-      },
-      768: {
-        slidesPerView: 3,
-        spaceBetween: 20,
-      },
-      1280: {
-        slidesPerView: 4,
-        spaceBetween: 20,
-      },
-    },
-  });
-}
-
-// Popular product 6
-var swiperScrollImg = new Swiper(".swiper-img-scroll", {
-  scrollbar: {
-    el: ".swiper-scrollbar",
-    hide: true,
-  },
-  loop: false,
-  slidesPerView: 2,
-  spaceBetween: 16,
-  breakpoints: {
-    640: {
-      slidesPerView: 3,
-      spaceBetween: 16,
-    },
-    1024: {
-      slidesPerView: 2,
-      spaceBetween: 20,
-    },
-  },
-});
-
-// Trending 7
-if (document.querySelector(".swiper-list-trending")) {
-  var swiperCollection = new Swiper(".swiper-list-trending", {
-    navigation: {
-      prevEl: ".swiper-button-prev",
-      nextEl: ".swiper-button-next",
-    },
-    loop: true,
-    autoplay: {
-      delay: 3500,
-      disableOnInteraction: false,
-    },
-    slidesPerView: 2,
-    spaceBetween: 16,
-    breakpoints: {
-      640: {
-        slidesPerView: 3,
-        spaceBetween: 16,
-      },
-      768: {
-        slidesPerView: 4,
-        spaceBetween: 20,
-      },
-      1024: {
-        slidesPerView: 5,
-        spaceBetween: 20,
-      },
-      1280: {
-        slidesPerView: 6,
-        spaceBetween: 30,
       },
     },
   });
@@ -1022,73 +902,6 @@ if (document.querySelector(".swiper-list-product")) {
       },
     },
   });
-}
-
-// list-three-product
-if (document.querySelector(".swiper-list-three-product")) {
-  var swiperListProduct = new Swiper(".swiper-list-three-product", {
-    navigation: {
-      prevEl: ".swiper-button-prev2",
-      nextEl: ".swiper-button-next2",
-    },
-    loop: true,
-    slidesPerView: 2,
-    spaceBetween: 16,
-    breakpoints: {
-      640: {
-        slidesPerView: 3,
-        spaceBetween: 16,
-      },
-      768: {
-        slidesPerView: 3,
-        spaceBetween: 30,
-      },
-      1280: {
-        slidesPerView: 3,
-        spaceBetween: 30,
-      },
-    },
-  });
-}
-
-// Lookbook Underwear
-const lookbookUnderwear = document.querySelector('.lookbook-underwear')
-
-if (lookbookUnderwear) {
-  fetch("./assets/data/Product.json")
-    .then((response) => response.json())
-    .then((products) => {
-      const itemDot = lookbookUnderwear.querySelector('.list-img .item .dots')
-      const itemDots = lookbookUnderwear.querySelectorAll('.list-img .item .dots')
-      const listPrd = lookbookUnderwear.querySelector('.list-product')
-      const prdId = itemDot.getAttribute('data-item');
-
-      // Display products
-      products
-        .filter((product) => product.id === prdId)
-        .forEach((product) => {
-          const productElement = createProductItem(product);
-          listPrd.appendChild(productElement);
-        });
-
-      itemDots.forEach(item => {
-        item.addEventListener('click', () => {
-          const prdId = item.getAttribute('data-item');
-
-          // Display products
-          listPrd.innerHTML = ''
-
-          products
-            .filter((product) => product.id === prdId)
-            .forEach((product) => {
-              const productElement = createProductItem(product);
-              listPrd.appendChild(productElement);
-              addEventToProductItem()
-            });
-        })
-      })
-    })
-    .catch((error) => console.error("Error loading products:", error));
 }
 
 // list-feature-product Underwear
@@ -1170,12 +983,12 @@ const handleItemModalCompare = () => {
       prdItem.innerHTML = `
                 <div class="infor flex items-center gap-4">
                     <div class="bg-img w-[100px] h-[100px] flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src=${item.thumbImage[0]} alt='img'
+                        <img src=${item.thumbImage[0]} alt="${item.name}"
                             class='w-full h-full' />
                     </div>
                     <div class=''>
                         <div class="name text-title">${item.name}</div>
-                        <div class="product-price text-title mt-2">$${item.price}.00</div>
+                        <div class="product-price text-title mt-2">${formatPrice(item.price)}</div>
                     </div>
                 </div>
                 <div
@@ -1274,7 +1087,7 @@ const handleItemModalQuickview = () => {
         <div class="bg-img w-full aspect-[3/4] max-md:w-[150px] max-md:flex-shrink-0 rounded-[20px] overflow-hidden md:mt-6">
           <img
             src=${img}
-            alt="item"
+            alt=""
             class="w-full h-full object-cover"
           />
         </div>
@@ -1295,10 +1108,13 @@ const handleItemModalQuickview = () => {
         }
       }
     }
-    modalQuickviewMain.querySelector('.product-infor .rate').innerHTML = arrOfStar
-    modalQuickviewMain.querySelector('.product-infor .product-price').innerHTML = '$' + item.price + '.00'
-    modalQuickviewMain.querySelector('.product-infor .product-origin-price del').innerHTML = '$' + item.originPrice + '.00'
-    modalQuickviewMain.querySelector('.product-infor .product-sale').innerHTML = '-' + Math.floor(100 - (item.price / item.originPrice) * 100) + '%'
+    const quickviewRate = modalQuickviewMain.querySelector('.product-infor .rate')
+    if (quickviewRate) quickviewRate.innerHTML = item.rate ? arrOfStar : ''
+    modalQuickviewMain.querySelector('.product-infor .product-price').innerHTML = formatPrice(item.price)
+    modalQuickviewMain.querySelector('.product-infor .product-origin-price del').innerHTML = formatPrice(item.originPrice)
+    const quickviewDiscount = item.price && item.originPrice ? Math.floor(100 - (item.price / item.originPrice) * 100) : 0
+    modalQuickviewMain.querySelector('.product-infor .product-sale').innerHTML = quickviewDiscount > 0 ? '-' + quickviewDiscount + '%' : ''
+    modalQuickviewMain.querySelector('.product-infor .product-origin-price').style.display = quickviewDiscount > 0 ? '' : 'none'
     modalQuickviewMain.querySelector('.product-infor .desc').innerHTML = item.description
 
     const listColor = modalQuickviewMain.querySelector('.list-color')
@@ -1308,7 +1124,7 @@ const handleItemModalQuickview = () => {
         <div class="color-item w-12 h-12 rounded-xl duration-300 relative">
           <img
               src="${color.colorImage}"
-              alt='color'
+              alt=''
               class='rounded-xl w-full h-full object-cover'
           />
           <div class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">${color.color}</div>
@@ -1320,14 +1136,14 @@ const handleItemModalQuickview = () => {
     const listCategory = modalQuickviewMain.querySelector('.list-category')
 
     listCategory.innerHTML = `
-      <a href="shop-breadcrumb1.html" class="text-secondary">${item.category},</a>
-      <a href="shop-breadcrumb1.html" class="text-secondary"> ${item.gender}</a>
+      <a href="shop.html" class="text-secondary">${item.category},</a>
+      <a href="shop.html" class="text-secondary"> ${item.gender}</a>
     `
 
     const listTag = modalQuickviewMain.querySelector('.list-tag')
 
     listTag.innerHTML = `
-      <a href="shop-breadcrumb1.html" class="text-secondary">${item.type}</a>
+      <a href="shop.html" class="text-secondary">${item.type}</a>
     `
 
     let wishlistStore = localStorage.getItem("wishlistStore");
@@ -1530,7 +1346,7 @@ const createProductItem = (product) => {
 
   let productImages = "";
   product.thumbImage.forEach((img, index) => {
-    productImages += `<img key="${index}" class="w-full h-full object-cover duration-700" src="${img}" alt="img">`;
+    productImages += `<img key="${index}" class="w-full h-full object-cover duration-700" src="${img}" alt="${index === 0 ? product.name : ''}">`;
   });
 
   productItem.innerHTML = `
@@ -1667,7 +1483,7 @@ const createProductItem = (product) => {
                             >
                                 <img
                                     src="${item.colorImage}"
-                                    alt='color'
+                                    alt=''
                                     class='rounded-xl w-full h-full object-cover'
                                 />
                                 <div class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">${item.color}</div>
@@ -1680,11 +1496,11 @@ const createProductItem = (product) => {
     }
         <div
         class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
-        <div class="product-price text-title">$${product.price}.00</div>
+        <div class="product-price text-title">${formatPrice(product.price)}</div>
         ${Math.floor(100 - (product.price / product.originPrice) * 100) > 0
       ? `
                 <div class="product-origin-price caption1 text-secondary2">
-                    <del>$${product.originPrice}.00</del>
+                    <del>${formatPrice(product.originPrice)}</del>
                 </div>
                 <div
                     class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
@@ -2041,7 +1857,7 @@ const handleActiveImgWhenColorChange = (products) => {
         if (imgActive) {
           productMain.querySelector(".product-img img").remove();
           productMain.querySelector(".product-img").innerHTML = `
-                            <img src="${imgActive}" alt="img" class="w-full h-full object-cover duration-700" />
+                            <img src="${imgActive}" alt="" class="w-full h-full object-cover duration-700" />
                         `;
         }
       });
@@ -2202,7 +2018,7 @@ fetch("./assets/data/Product.json")
               });
           } else {
             products
-              .filter((product) => product.category === "fashion")
+              .filter((product) => product.gender === "women")
               .sort((a, b) => b.sold - a.sold)
               .slice(0, 6)
               .forEach((product) => {
@@ -2271,7 +2087,7 @@ fetch("./assets/data/Product.json")
             } else {
               if (item.getAttribute("data-item") === "best sellers") {
                 products
-                  .filter((product) => product.category === "fashion")
+                  .filter((product) => product.gender === "women")
                   .sort((a, b) => b.sold - a.sold)
                   .slice(0, 6)
                   .forEach((product) => {
@@ -2284,7 +2100,7 @@ fetch("./assets/data/Product.json")
               if (item.getAttribute("data-item") === "on sale") {
                 products
                   .filter(
-                    (product) => product.sale && product.category === "fashion"
+                    (product) => product.sale && product.gender === "women"
                   )
                   .slice(0, 6)
                   .forEach((product) => {
@@ -2297,7 +2113,7 @@ fetch("./assets/data/Product.json")
               if (item.getAttribute("data-item") === "new arrivals") {
                 products
                   .filter(
-                    (product) => product.new && product.category === "fashion"
+                    (product) => product.new && product.gender === "women"
                   )
                   .slice(0, 6)
                   .forEach((product) => {
@@ -2354,7 +2170,7 @@ fetch("./assets/data/Product.json")
 
         if (menuItemActive === "best sellers") {
           products
-            .filter((product) => product.category === "fashion")
+            .filter((product) => product.gender === "women")
             .sort((a, b) => b.sold - a.sold)
             .slice(0, 8)
             .forEach((product) => {
@@ -2373,7 +2189,7 @@ fetch("./assets/data/Product.json")
 
             if (item.getAttribute("data-item") === "best sellers") {
               products
-                .filter((product) => product.category === "fashion")
+                .filter((product) => product.gender === "women")
                 .sort((a, b) => b.sold - a.sold)
                 .slice(0, 8)
                 .forEach((product) => {
@@ -2384,7 +2200,7 @@ fetch("./assets/data/Product.json")
             if (item.getAttribute("data-item") === "on sale") {
               products
                 .filter(
-                  (product) => product.sale && product.category === "fashion"
+                  (product) => product.sale && product.gender === "women"
                 )
                 .slice(0, 8)
                 .forEach((product) => {
@@ -2395,7 +2211,7 @@ fetch("./assets/data/Product.json")
             if (item.getAttribute("data-item") === "new arrivals") {
               products
                 .filter(
-                  (product) => product.new && product.category === "fashion"
+                  (product) => product.new && product.gender === "women"
                 )
                 .slice(0, 8)
                 .forEach((product) => {
@@ -2485,123 +2301,6 @@ fetch("./assets/data/Product.json")
 
 
 
-// create product marketplace
-// Create product item
-const createProductItemMarketplace = (product) => {
-  const productItem = document.createElement("div");
-  productItem.classList.add("product-item", "style-marketplace", "p-4", "border", "border-line", "rounded-2xl");
-  productItem.setAttribute("data-item", product.id);
-
-  let productTags = "";
-  if (product.sale) {
-    productTags += `<div class="product-tag text-button-uppercase text-white bg-red px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">Sale</div>`;
-  }
-
-  let arrOfStar = "";
-  for (let i = 0; i < 5; i++) {
-    if (product.rate) {
-      if (i >= product.rate) {
-        arrOfStar += '<i class="ph-fill ph-star text-sm text-secondary"></i>';
-      } else {
-        arrOfStar += '<i class="ph-fill ph-star text-sm text-yellow"></i>';
-      }
-    }
-  }
-
-  productItem.innerHTML = `
-        <div class="bg-img relative w-full aspect-1/1">
-                        <img src=${product.thumbImage[0]} alt="">
-                        <div class="list-action flex flex-col gap-1 absolute top-0 right-0">
-                            <span
-                                class="add-wishlist-btn w-8 h-8 bg-white flex items-center justify-center rounded-full box-shadow-sm duration-300">
-                                <i class="ph ph-heart"></i>
-                            </span>
-                            <span
-                                class="compare-btn w-8 h-8 bg-white flex items-center justify-center rounded-full box-shadow-sm duration-300">
-                                <i class="ph ph-repeat"></i>
-                            </span>
-                            <span
-                                class="quick-view-btn w-8 h-8 bg-white flex items-center justify-center rounded-full box-shadow-sm duration-300">
-                                <i class="ph ph-eye"></i>
-                            </span>
-                            <span
-                                class="add-cart-btn w-8 h-8 bg-white flex items-center justify-center rounded-full box-shadow-sm duration-300">
-                                <i class="ph ph-shopping-bag-open"></i>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="product-infor mt-4">
-                        <span class="text-title">${product.name}</span>
-                        <div class="flex gap-0.5 mt-1">
-                            ${arrOfStar}
-                        </div>
-                        <span class="text-title inline-block mt-1">$${product.price}.00</span>
-                    </div>
-    `;
-
-  return productItem;
-};
-
-// fetch product in marketplace
-if (document.querySelector('.tab-features-block.style-marketplace')) {
-  fetch("./assets/data/Product.json")
-    .then((response) => response.json())
-    .then((products) => {
-      // Display the first 4 products
-      const listProduct = document.querySelector('.tab-features-block.style-marketplace .list-product')
-
-      if (listProduct) {
-        const parent = listProduct.parentElement;
-        if (parent.querySelector(".menu-tab .active")) {
-          const menuItemActive = parent
-            .querySelector(".menu-tab .active")
-            .getAttribute("data-item");
-          const menuItems = parent.querySelectorAll(".menu-tab .tab-item");
-
-          products
-            .filter((product) => product.category === menuItemActive)
-            .slice(0, 5)
-            .forEach((product) => {
-              const productElement = createProductItemMarketplace(product);
-              listProduct.appendChild(productElement);
-            });
-
-          menuItems.forEach((item) => {
-            item.addEventListener("click", () => {
-              // remove old product
-              const productItems = listProduct.querySelectorAll(".product-item");
-              productItems.forEach((prdItem) => {
-                prdItem.remove();
-              });
-
-              products
-                .filter(
-                  (product) => product.category === item.getAttribute("data-item")
-                )
-                .slice(0, 5)
-                .forEach((product) => {
-                  // create product
-                  const productElement = createProductItemMarketplace(product);
-                  listProduct.appendChild(productElement);
-                });
-
-              addEventToProductItem(products);
-            });
-          });
-        } else {
-          products.slice(0, 5).forEach((product) => {
-            const productElement = createProductItemMarketplace(product);
-            listProduct.appendChild(productElement);
-          });
-        }
-      }
-
-      addEventToProductItem(products);
-    })
-    .catch((error) => console.error("Error loading products:", error));
-}
-
-
 // Featured product underwear
 const handleQuantity = () => {
   const quantityBlock = document.querySelectorAll(".quantity-block");
@@ -2644,7 +2343,7 @@ blogItems.forEach((blog) => {
   // redirect to detail
   blog.addEventListener("click", () => {
     const blogId = blog.getAttribute("data-item");
-    window.location.href = `blog-detail1.html?id=${blogId}`;
+    window.location.href = `blog-detail2.html?id=${blogId}`;
   });
 });
 
@@ -2699,80 +2398,6 @@ const handleSlideActive = () => {
 };
 
 handleSlideActive();
-
-// list-testimonial 4
-var swiperListTestimonialFour = new Swiper(".swiper-testimonial-four", {
-  navigation: {
-    prevEl: ".swiper-button-prev",
-    nextEl: ".swiper-button-next",
-  },
-  autoplay: {
-    delay: 3000,
-  },
-  loop: true,
-  slidesPerView: 1,
-  spaceBetween: 0,
-  on: {
-    slideChange: () => {
-      handleSlideActive();
-    },
-  },
-});
-
-// list-testimonial yoga
-if (document.querySelector(".list-testimonial-yoga")) {
-  $(".list-testimonial-yoga").slick({
-    dots: false,
-    arrows: false,
-    infinite: true,
-    centerMode: true,
-    centerPadding: "220px",
-    speed: 300,
-    autoplay: true,
-    autoplaySpeed: 5000,
-    slidesToShow: 3,
-    slidesToScroll: 3,
-    touchThreshold: 100,
-    swipe: true,
-    swipeToSlide: true,
-    draggable: true,
-    useTransform: false,
-    responsive: [
-      {
-        breakpoint: 1600,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 3,
-          centerPadding: "120px",
-        },
-      },
-      {
-        breakpoint: 1400,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 2,
-          centerPadding: "160px",
-        },
-      },
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          centerPadding: "160px",
-        },
-      },
-      {
-        breakpoint: 640,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-          centerPadding: "16px",
-        },
-      },
-    ],
-  });
-}
 
 // list-instagram
 var swiperListInstagram = new Swiper(".swiper-list-instagram", {
@@ -2860,99 +2485,6 @@ var swiperListBrand = new Swiper(".swiper-list-brand", {
   },
 });
 
-// list-five-brand
-var swiperListBrand = new Swiper(".swiper-list-five-brand", {
-  pagination: { clickable: true, el: ".swiper-pagination" },
-  loop: true,
-  autoplay: {
-    delay: 4000,
-    disableOnInteraction: false,
-  },
-  slidesPerView: 2,
-  spaceBetween: 12,
-  breakpoints: {
-    640: {
-      slidesPerView: 3,
-      spaceBetween: 12,
-    },
-    768: {
-      slidesPerView: 3,
-      spaceBetween: 16,
-    },
-    1024: {
-      slidesPerView: 4,
-      spaceBetween: 16,
-    },
-    1280: {
-      slidesPerView: 5,
-      spaceBetween: 16,
-    },
-  },
-});
-
-
-// Before After Cosmetic1
-const imageComparisonSlider = document.querySelector('[data-component="image-comparison-slider"]')
-
-function setSliderstate(e, element) {
-  const sliderRange = element.querySelector('[data-image-comparison-range]');
-
-  if (e.type === 'input') {
-    sliderRange.classList.add('image-comparison__range--active');
-    return;
-  }
-
-  sliderRange.classList.remove('image-comparison__range--active');
-  element.removeEventListener('mousemove', moveSliderThumb);
-}
-
-function moveSliderThumb(e) {
-  const sliderRange = document.querySelector('[data-image-comparison-range]');
-  const thumb = document.querySelector('[data-image-comparison-thumb]');
-  let position = e.layerY - 20;
-
-  if (e.layerY <= sliderRange.offsetTop) {
-    position = -20;
-  }
-
-  if (e.layerY >= sliderRange.offsetHeight) {
-    position = sliderRange.offsetHeight - 20;
-  }
-
-  thumb.style.top = `${position}px`;
-}
-
-function moveSliderRange(e, element) {
-  const value = e.target.value;
-  const slider = element.querySelector('[data-image-comparison-slider]');
-  const imageWrapperOverlay = element.querySelector('[data-image-comparison-overlay]');
-
-  slider.style.left = `${value}%`;
-  imageWrapperOverlay.style.width = `${value}%`;
-
-  element.addEventListener('mousemove', moveSliderThumb);
-  setSliderstate(e, element);
-}
-
-function init(element) {
-  const sliderRange = element.querySelector('[data-image-comparison-range]');
-
-  if (sliderRange) {
-    if ('ontouchstart' in window === false) {
-      sliderRange.addEventListener('mouseup', e => setSliderstate(e, element));
-      sliderRange.addEventListener('mousedown', moveSliderThumb);
-    }
-
-    sliderRange.addEventListener('input', e => moveSliderRange(e, element));
-    sliderRange.addEventListener('change', e => moveSliderRange(e, element));
-  }
-}
-
-if (imageComparisonSlider) {
-  init(imageComparisonSlider);
-}
-
-
 // Change active category
 const categoryItems = document.querySelectorAll(".list-category .category-item");
 const filterItems = document.querySelectorAll(".list-filter .filter-item");
@@ -3011,29 +2543,6 @@ if (btnOrderDetail && modalOrderDetail) {
   });
 
   modalOrderDetailMain.addEventListener("click", (e) => {
-    e.stopPropagation();
-  });
-}
-
-// Modal Video
-const playIcons = document.querySelectorAll(".btn-play");
-const modalVideo = document.querySelector(".modal-video-block");
-const modalVideoMain = document.querySelector(
-  ".modal-video-block .modal-video-main"
-);
-
-if (playIcons && modalVideo) {
-  playIcons.forEach((playIcon) => {
-    playIcon.addEventListener("click", () => {
-      modalVideoMain.classList.add("open");
-    });
-  });
-
-  modalVideo.addEventListener("click", () => {
-    modalVideoMain.classList.remove("open");
-  });
-
-  modalVideoMain.addEventListener("click", (e) => {
     e.stopPropagation();
   });
 }
@@ -3152,7 +2661,7 @@ if (listProductCompare) {
       );
       productElement.innerHTML = `
                 <div class="bg-img w-full aspect-[3/4] rounded-lg overflow-hidden flex-shrink-0">
-                    <img src=${product.thumbImage[0]} alt='img' class='w-full h-full object-cover' />
+                    <img src=${product.thumbImage[0]} alt="${product.name}" class='w-full h-full object-cover' />
                 </div>
                 <div class="text-title text-center mt-4">${product.name}</div>
                 <div class="caption2 font-semibold text-secondary2 uppercase text-center mt-1">
@@ -3207,7 +2716,7 @@ if (listProductCompare) {
       );
       priceElement.innerHTML = `
                 <div class='price-item h-full flex items-center justify-center'>
-                    $${product.price}.00
+                    ${formatPrice(product.price)}
                 </div>
             `;
 
@@ -3351,7 +2860,7 @@ const handleInforCart = () => {
                 <div class="w-1/2">
                     <div class="flex items-center gap-6">
                         <div class="bg-img md:w-[100px] w-20 aspect-[3/4]">
-                            <img src=${product.thumbImage[0]} alt='img'
+                            <img src=${product.thumbImage[0]} alt="${product.name}"
                                 class='w-full h-full object-cover rounded-lg' />
                         </div>
                         <div>
@@ -3361,7 +2870,7 @@ const handleInforCart = () => {
                     </div>
                 </div>
                 <div class="w-1/12 price flex items-center justify-center">
-                    <div class="text-title text-center">$${product.price}.00</div>
+                    <div class="text-title text-center">${formatPrice(product.price)}</div>
                 </div>
                 <div class="w-1/6 flex items-center justify-center">
                     <div
@@ -3372,7 +2881,7 @@ const handleInforCart = () => {
                     </div>
                 </div>
                 <div class="w-1/6 flex total-price items-center justify-center">
-                    <div class="text-title text-center">$${product.price}.00
+                    <div class="text-title text-center">${formatPrice(product.price)}
                     </div>
                 </div>
                 <div class="w-1/12 flex items-center justify-center">
@@ -3390,8 +2899,7 @@ const handleInforCart = () => {
       quantityBlock.querySelector(".ph-plus").addEventListener("click", () => {
         product.quantityPurchase++;
         quantityProduct.textContent = product.quantityPurchase;
-        totalPriceProduct.textContent = `$${product.quantityPurchase * product.price
-          }.00`;
+        totalPriceProduct.textContent = formatPrice(product.quantityPurchase * product.price);
         updateTotalCart();
 
         // Update quantity localStorage
@@ -3402,8 +2910,7 @@ const handleInforCart = () => {
         if (product.quantityPurchase > 1) {
           product.quantityPurchase--;
           quantityProduct.textContent = product.quantityPurchase;
-          totalPriceProduct.textContent = `$${product.quantityPurchase * product.price
-            }.00`;
+          totalPriceProduct.textContent = formatPrice(product.quantityPurchase * product.price);
           updateTotalCart();
 
           // Update quantity localStorage
@@ -3478,7 +2985,7 @@ if (listProductCheckout) {
     );
     productElement.innerHTML = `
             <div class="bg-img w-[100px] aspect-square flex-shrink-0 rounded-lg overflow-hidden">
-                <img src=${product.thumbImage[0]} alt='img'
+                <img src=${product.thumbImage[0]} alt="${product.name}"
                     class='w-full h-full' />
             </div>
             <div class="flex items-center justify-between w-full">
@@ -3494,7 +3001,7 @@ if (listProductCheckout) {
                     <span class='quantity'>${product.quantityPurchase}</span>
                     <span class='px-1'>x</span>
                     <span>
-                        $${product.price}.00
+                        ${formatPrice(product.price)}
                     </span>
                 </div>
             </div>
@@ -3504,7 +3011,7 @@ if (listProductCheckout) {
     totalCart += product.price * product.quantityPurchase;
     document.querySelector(
       ".total-cart-block .total-cart"
-    ).innerHTML = `$${totalCart}.00`;
+    ).innerHTML = `${formatPrice(totalCart)}`;
   });
 }
 

@@ -1,13 +1,28 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon</title>
-    <link rel="shortcut icon" href="./assets/images/fav.png" type="image/x-icon">
+        <title>Coming Soon | ZIZI ABUSALLA</title>
+        <meta name="description" content="A new ZIZI ABUSALLA collection is coming soon." />
+        <meta name="author" content="Eslam Raafat" />
+        <meta name="robots" content="noindex, follow" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="ZIZI ABUSALLA" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:locale:alternate" content="ar_AR" />
+        <meta property="og:title" content="Coming Soon | ZIZI ABUSALLA" />
+        <meta property="og:description" content="A new ZIZI ABUSALLA collection is coming soon." />
+        <meta property="og:image" content="https://ziziabusalla.com/storage/categories/XG89BjLmtbk0ebfc3bF5HkZkDnWFaoGUIMPYzviI.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Coming Soon | ZIZI ABUSALLA" />
+        <meta name="twitter:description" content="A new ZIZI ABUSALLA collection is coming soon." />
+        <meta name="twitter:image" content="https://ziziabusalla.com/storage/categories/XG89BjLmtbk0ebfc3bF5HkZkDnWFaoGUIMPYzviI.jpg" />
+        <link rel="icon" type="image/png" href="./assets/images/fav.png" />
     <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="./dist/output-scss.css">
     <link rel="stylesheet" href="./dist/output-tailwind.css">
@@ -15,7 +30,7 @@
 
 <body>
     <div class="coming-soon relative w-screen h-screen">
-        <img src='./assets/images/other/bg-coming-soon.png' alt='bg'
+        <img src='./assets/images/blog/blog9.jpg' alt=''
             class='absolute top-0 left-0 w-full h-full object-cover' />
         <div class="container w-full h-full">
             <div class="text-content w-full h-full flex items-center justify-center relative">
@@ -53,20 +68,11 @@
                         </form>
                     </div>
                     <div class="list-link flex items-center gap-6 justify-center mt-6">
-                        <a href='https://www.facebook.com/' target='_blank'>
-                            <div class="icon-facebook text-xl"></div>
-                        </a>
-                        <a href='https://www.instagram.com/' target='_blank'>
+                        <a href="https://www.instagram.com/zizi_abusalla__" target="_blank" rel="noopener" aria-label="ZIZI ABUSALLA on Instagram">
                             <div class="icon-instagram text-xl"></div>
                         </a>
-                        <a href='https://www.youtube.com/' target='_blank'>
-                            <div class="icon-youtube text-xl"></div>
-                        </a>
-                        <a href='https://www.twitter.com/' target='_blank'>
-                            <div class="icon-twitter text-xl"></div>
-                        </a>
-                        <a href='https://www.pinterest.com/' target='_blank'>
-                            <div class="icon-pinterest text-xl"></div>
+                        <a href="https://www.tiktok.com/@ziziabusalla" target="_blank" rel="noopener" aria-label="ZIZI ABUSALLA on TikTok">
+                            <i class="fa-brands fa-tiktok text-xl"></i>
                         </a>
                     </div>
                 </div>
@@ -74,7 +80,8 @@
         </div>
     </div>
 
-    <script src="./assets/js/phosphor-icons.js"></script>
+    <script src="./assets/js/format.js"></script>
+        <script src="./assets/js/phosphor-icons.js"></script>
     <script>
         const countDown = new Date("September 09, 2024 00:00:00").getTime()
             const setCountDown = setInterval(function () {
@@ -128,7 +135,7 @@
                 }
 
                 if (distance < 0) {
-                    clearInterval(x)
+                    clearInterval(setCountDown)
                     if (dayTime) {
                         dayTime.forEach(time => {
                             time.innerHTML = '00'

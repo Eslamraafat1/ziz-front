@@ -46,7 +46,7 @@ const progress = document.querySelector('.tow-bar-block .progress')
 const minPrice = document.querySelector('.min-price')
 const maxPrice = document.querySelector('.max-price')
 
-let priceGap = 10
+let priceGap = 100
 
 rangeInput.forEach(input => {
     input.addEventListener('input', e => {
@@ -64,16 +64,9 @@ rangeInput.forEach(input => {
             progress.style.right = 100 - (maxValue / rangeInput[1].max) * 100 + "%";
         }
 
-        minPrice.innerHTML = '$' + minValue
-        maxPrice.innerHTML = '$' + maxValue
+        minPrice.innerHTML = formatPrice(minValue)
+        maxPrice.innerHTML = formatPrice(maxValue)
 
-        if (minValue >= 290) {
-            minPrice.innerHTML = '$' + 290
-        }
-
-        if (maxValue <= 10) {
-            maxPrice.innerHTML = '$' + 10
-        }
     })
 })
 
@@ -126,7 +119,7 @@ function fetchProducts() {
                     color: Array.from(document.querySelectorAll('.filter-color .color-item.active')).map(item => item.getAttribute('data-item')),
                     brand: Array.from(document.querySelectorAll('.filter-brand .brand-item input[type="checkbox"]:checked')).map(item => item.getAttribute('name')),
                     minPrice: 0, //default
-                    maxPrice: 300, //default
+                    maxPrice: 13000, //default (EGP)
                     sale: document.querySelector('.check-sale input[type="checkbox"]:checked')
                 };
 
@@ -163,7 +156,7 @@ function fetchProducts() {
                             selectedFilters.maxPrice = parseInt(max, 10);
                         } else {
                             selectedFilters.minPrice = 0;
-                            selectedFilters.maxPrice = 300;
+                            selectedFilters.maxPrice = 13000;
                         }
                     }
                 }
@@ -364,7 +357,7 @@ function fetchProducts() {
                 }
             });
 
-            // shop-filter-options.html
+            // select-based filter variant (not used by shop.html)
             if (document.querySelector('.filter-type select')) {
                 document.querySelector('.filter-type select').addEventListener('change', handleFiltersChange)
             }
@@ -382,7 +375,7 @@ function fetchProducts() {
                 });
             });
 
-            // shop-filter-options.html
+            // select-based filter variant (not used by shop.html)
             if (document.querySelector('.filter-size select')) {
                 document.querySelector('.filter-size select').addEventListener('change', handleFiltersChange)
             }
@@ -400,7 +393,7 @@ function fetchProducts() {
                 });
             });
 
-            // shop-filter-options.html
+            // select-based filter variant (not used by shop.html)
             if (document.querySelector('.filter-color select')) {
                 document.querySelector('.filter-color select').addEventListener('change', handleFiltersChange)
             }
@@ -415,7 +408,7 @@ function fetchProducts() {
                 item.addEventListener('change', handleFiltersChange);
             })
 
-            // shop-filter-options.html
+            // select-based filter variant (not used by shop.html)
             if (document.querySelector('.filter-brand select')) {
                 document.querySelector('.filter-brand select').addEventListener('change', handleFiltersChange)
             }
@@ -424,7 +417,7 @@ function fetchProducts() {
                 input.addEventListener('input', handleFiltersChange)
             })
 
-            // shop-filter-options.html
+            // select-based filter variant (not used by shop.html)
             if (document.querySelector('.filter-price select')) {
                 document.querySelector('.filter-price select').addEventListener('change', handleFiltersChange)
             }
@@ -473,7 +466,7 @@ function renderProducts(page, products = []) {
 
         let productImages = '';
         product.thumbImage.forEach((img, index) => {
-            productImages += `<img key="${index}" class="w-full h-full object-cover duration-700" src="${img}" alt="img">`;
+            productImages += `<img key="${index}" class="w-full h-full object-cover duration-700" src="${img}" alt="${index === 0 ? product.name : ''}">`;
         });
 
         if (productContainer.classList.contains('style-grid')) {
@@ -584,7 +577,7 @@ function renderProducts(page, products = []) {
                                                 >
                                                     <img
                                                         src="${item.colorImage}"
-                                                        alt='color'
+                                                        alt=''
                                                         class='rounded-xl w-full h-full object-cover'
                                                     />
                                                     <div class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">${item.color}</div>
@@ -596,11 +589,11 @@ function renderProducts(page, products = []) {
                 )}
                             <div
                             class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
-                            <div class="product-price text-title">$${product.price}.00</div>
+                            <div class="product-price text-title">${formatPrice(product.price)}</div>
                             ${Math.floor(100 - ((product.price / product.originPrice) * 100)) > 0 ? (
                     `
                                     <div class="product-origin-price caption1 text-secondary2">
-                                        <del>$${product.originPrice}.00</del>
+                                        <del>${formatPrice(product.originPrice)}</del>
                                     </div>
                                     <div
                                         class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
@@ -647,11 +640,11 @@ function renderProducts(page, products = []) {
                                 <div class="product-infor max-sm:w-full">
                                     <div class="product-name heading6 inline-block duration-300">${product.name}</div>
                                     <div class="product-price-block flex items-center gap-2 flex-wrap mt-2 duration-300 relative z-[1]">
-                                        <div class="product-price text-title">$${product.price}.00</div>
+                                        <div class="product-price text-title">${formatPrice(product.price)}</div>
                                         ${Math.floor(100 - ((product.price / product.originPrice) * 100)) > 0 ? (
                     `
                                                 <div class="product-origin-price caption1 text-secondary2">
-                                                    <del>$${product.originPrice}.00</del>
+                                                    <del>${formatPrice(product.originPrice)}</del>
                                                 </div>
                                                 <div
                                                     class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
@@ -800,4 +793,3 @@ function renderPagination(products = []) {
 if (productList) {
     fetchProducts();
 }
-Explain

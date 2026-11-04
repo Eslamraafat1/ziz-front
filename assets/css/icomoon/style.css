@@ -1,10 +1,7 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?iv703h');
-  src:  url('fonts/icomoon.eot?iv703h#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?iv703h') format('truetype'),
-    url('fonts/icomoon.woff?iv703h') format('woff'),
-    url('fonts/icomoon.svg?iv703h#icomoon') format('svg');
+  /* only the TTF build of this icon font is in the repository */
+  src: url('fonts/icomoon.ttf?iv703h') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: block;

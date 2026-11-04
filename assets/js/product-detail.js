@@ -96,7 +96,7 @@ if (productDetail) {
                     const imgItem = document.createElement('div')
                     imgItem.classList.add('swiper-slide', 'popup-link')
                     imgItem.innerHTML = `
-                        <img src=${item} alt='img' class='w-full aspect-[3/4] object-cover' />
+                        <img src=${item} alt="${productMain.name}" class='w-full aspect-[3/4] object-cover' />
                     `
                     const imgItemClone = imgItem.cloneNode(true) // Copy imgItem
                     const imgItemClone2 = imgItem.cloneNode(true) // Copy imgItem
@@ -111,7 +111,7 @@ if (productDetail) {
 
                     slides.forEach((img, index) => {
                         img.addEventListener('click', () => {
-                            // Chuyển swiper 2 đến vị trí tương ứng với ảnh được click trong swiper 1
+                            // Move the main (swiper 2) gallery to the slide matching the thumbnail clicked in swiper 1
                             swiper2.slideTo(index);
                         });
                     });
@@ -125,7 +125,7 @@ if (productDetail) {
                     const imgItem = document.createElement('div')
                     imgItem.classList.add('popup-link', 'swiper-slide')
                     imgItem.innerHTML = `
-                        <img src=${item} alt='img' class='w-full aspect-[3/4] object-cover rounded-[20px]' />
+                        <img src=${item} alt="${productMain.name}" class='w-full aspect-[3/4] object-cover rounded-[20px]' />
                     `
                     const imgItemClone2 = imgItem.cloneNode(true)
 
@@ -142,7 +142,7 @@ if (productDetail) {
                     const imgItem = document.createElement('div');
                     imgItem.classList.add('popup-link', 'swiper-slide')
                     imgItem.innerHTML = `
-                        <img src=${item} alt='img' class='w-full aspect-[3/4] object-cover rounded-[20px]' />
+                        <img src=${item} alt="${productMain.name}" class='w-full aspect-[3/4] object-cover rounded-[20px]' />
                     `;
 
                     const imgItemClone2 = imgItem.cloneNode(true)
@@ -165,7 +165,7 @@ if (productDetail) {
                     const imgItem = document.createElement('div')
                     imgItem.classList.add('swiper-slide', 'popup-link')
                     imgItem.innerHTML = `
-                        <img src=${item} alt='img' class='w-full aspect-[3/4] object-cover' />
+                        <img src=${item} alt="${productMain.name}" class='w-full aspect-[3/4] object-cover' />
                     `
                     const imgItemClone2 = imgItem.cloneNode(true)
 
@@ -182,7 +182,7 @@ if (productDetail) {
                     const imgItem = document.createElement('div');
                     imgItem.classList.add('popup-link', 'swiper-slide')
                     imgItem.innerHTML = `
-                        <img src=${item} alt='img' class='w-full h-full object-cover' />
+                        <img src=${item} alt="${productMain.name}" class='w-full h-full object-cover' />
                     `;
 
                     // Add img 1st and 2nd,... to listImg6
@@ -255,16 +255,27 @@ if (productDetail) {
             productDetail.querySelector('.product-category').innerHTML = productMain.category
             productDetail.querySelector('.product-name').innerHTML = productMain.name
             productDetail.querySelector('.product-description').innerHTML = productMain.description
-            productDetail.querySelector('.product-price').innerHTML = '$' + productMain.price + '.00'
-            productDetail.querySelector('.product-origin-price').innerHTML = '<del>$' + productMain.originPrice + '.00</del>'
-            productDetail.querySelector('.product-sale').innerHTML = '-' + Math.floor(100 - ((productMain.price / productMain.originPrice) * 100)) + '%'
+            const fullDescription = productDetail.querySelector('.product-description-full')
+            if (fullDescription) fullDescription.innerHTML = productMain.description
+            const specCategory = productDetail.querySelector('.spec-category')
+            if (specCategory) specCategory.innerHTML = productMain.category
+            const specSizes = productDetail.querySelector('.spec-sizes')
+            if (specSizes) specSizes.innerHTML = productMain.sizes.join(', ')
+            const specColors = productDetail.querySelector('.spec-colors')
+            if (specColors) specColors.innerHTML = productMain.variation.length ? productMain.variation.map(v => v.color).join(', ') : 'As shown'
+            document.title = productMain.name + ' | ZIZI ABUSALLA'
+            productDetail.querySelector('.product-price').innerHTML = formatPrice(productMain.price)
+            productDetail.querySelector('.product-origin-price').innerHTML = '<del>' + formatPrice(productMain.originPrice) + '</del>'
+            const detailDiscount = productMain.price && productMain.originPrice ? Math.floor(100 - ((productMain.price / productMain.originPrice) * 100)) : 0
+            productDetail.querySelector('.product-sale').innerHTML = detailDiscount > 0 ? '-' + detailDiscount + '%' : ''
+            productDetail.querySelector('.product-origin-price').style.display = detailDiscount > 0 ? '' : 'none'
 
             productMain.variation.map((item) => {
                 const colorItem = document.createElement('div')
                 colorItem.classList.add('color-item', 'w-12', 'h-12', 'rounded-xl', 'duration-300', 'relative')
                 colorItem.innerHTML =
                     `
-                        <img src='${item.colorImage}' alt='color' class='rounded-xl' />
+                        <img src='${item.colorImage}' alt='' class='rounded-xl' />
                         <div
                             class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
                             ${item.color}
@@ -289,14 +300,14 @@ if (productDetail) {
             const listCategory = productDetail.querySelector('.list-category')
 
             listCategory.innerHTML = `
-            <a href="shop-breadcrumb1.html" class="text-secondary">${productMain.category},</a>
-            <a href="shop-breadcrumb1.html" class="text-secondary"> ${productMain.gender}</a>
+            <a href="shop.html" class="text-secondary">${productMain.category},</a>
+            <a href="shop.html" class="text-secondary"> ${productMain.gender}</a>
             `
 
             const listTag = productDetail.querySelector('.list-tag')
 
             listTag.innerHTML = `
-            <a href="shop-breadcrumb1.html" class="text-secondary">${productMain.type}</a>
+            <a href="shop.html" class="text-secondary">${productMain.type}</a>
             `
         })
         .catch(error => console.error('Error fetching products:', error));
@@ -406,8 +417,6 @@ const typeItems = document.querySelectorAll('.product-detail.sidebar .list-type 
 typeItems.forEach(item => {
     item.addEventListener('click', () => {
         const type = item.getAttribute('data-item');
-        window.location.href = `shop-breadcrumb1.html?type=${type}`
+        window.location.href = `shop.html?type=${type}`
     })
 })
-
-Explain
